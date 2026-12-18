@@ -2,14 +2,14 @@
 File Size Calculator Utility
 Converts bytes to human-readable file sizes (B, KB, MB, GB)
 """
+import math
+
 
 def format_size(bytes_value):
     """Convert bytes to human-readable size string"""
     if not isinstance(bytes_value, (int, float)):
         raise ValueError('Invalid size: must be a number')
     
-    # Check for infinity or NaN using the math module
-    import math
     if not math.isfinite(bytes_value):
         raise ValueError('Invalid size: must be a finite number')
     
